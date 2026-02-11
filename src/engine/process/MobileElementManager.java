@@ -4,6 +4,12 @@ import engine.map.Block;
 import engine.map.Map;
 
 import config.GameConfiguration;
+
+
+import engine.map.Block;
+import engine.map.Map;
+
+import config.GameConfiguration;
 import engine.mobile.*;
 
 import java.util.*;
@@ -13,11 +19,16 @@ public class MobileElementManager implements MobileInterface{
 
     private Hero hero;
     private Enemy enemy;
+    private List<Spell> spells = new ArrayList<Spell>();
 
     public MobileElementManager(Map map) {
         this.map = map;
     }
 
+    @Override
+    public void addSpell(Spell spell){
+        spells.add(spell);
+    }
     @Override
     public void set(Hero hero) {
         this.hero = hero;
@@ -28,7 +39,13 @@ public class MobileElementManager implements MobileInterface{
         this.enemy = enemy;
     }
 
+    @Override
+    public void generateSpell(){
+        Block position = hero.getPosition();
+        Spell spell = new Spell(position);
+        addSpell(spell);
 
+    }
     @Override
     public void moveLeftHero(){
         Block position = hero.getPosition();
@@ -108,7 +125,22 @@ public class MobileElementManager implements MobileInterface{
 
     @Override
     public void moveEnnemy(){
-
+        Random rand = new Random();
+        int randchoice = rand.nextInt(3);
+        switch (randchoice){
+            case 0 :
+                moveDownEnemy();
+                break;
+            case 1:
+                moveUpEnemy();
+                break;
+            case 2:
+                moveRightEnemy();
+                break;
+            case 3 :
+                moveLeftEnemy();
+                break;
+        }
     }
 
     @Override

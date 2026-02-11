@@ -2,6 +2,7 @@ package engine.process;
 
 import engine.mobile.Enemy;
 import engine.mobile.Hero;
+import engine.mobile.Spell;
 
 public interface MobileInterface {
 
@@ -16,6 +17,10 @@ public interface MobileInterface {
     public void moveUpHero();
 
     public void moveDownHero();
+
+    public void generateSpell();
+
+    public void addSpell(Spell spell);
 
     public void moveLeftEnemy();
 

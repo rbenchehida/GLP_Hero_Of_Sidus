@@ -1,5 +1,11 @@
 package gui;
 
+import config.GameConfiguration;
+import engine.map.Map;
+import engine.process.MobileInterface;
+
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.KeyListener;
 
 public class MainGUI {
