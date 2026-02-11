@@ -1,5 +1,11 @@
 package gui;
 
+import java.awt.event.KeyListener;
+
+public class MainGUI {
+    private class KeyControls implements KeyListener(){
+
+    }
 import config.GameConfiguration;
 import engine.process.MobileInterface;
 
@@ -44,3 +50,4 @@ public class MainGUI extends JFrame implements Runnable{
 
 
 }
+
