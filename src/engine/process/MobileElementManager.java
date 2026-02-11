@@ -32,7 +32,7 @@ public class MobileElementManager implements MobileInterface{
     @Override
     public void moveLeftHero(){
         Block position = hero.getPosition();
-        if (position.getColumn() < GameConfiguration.COLUMN_COUNT - 1){
+        if (position.getColumn() > 0){
             Block newPosition = map.getBlock(position.getLine(), position.getColumn() -1);
             hero.setPosition(newPosition);
         }
@@ -51,7 +51,7 @@ public class MobileElementManager implements MobileInterface{
     @Override
     public void moveUpHero(){
         Block position = hero.getPosition();
-        if (position.getLine() < GameConfiguration.LINE_COUNT - 1){
+        if (position.getLine() > 0){
             Block newPosition = map.getBlock(position.getLine() + 1, position.getColumn() );
             hero.setPosition(newPosition);
         }
