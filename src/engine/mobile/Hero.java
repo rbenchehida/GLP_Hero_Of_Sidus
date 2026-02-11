@@ -1,4 +1,10 @@
 package engine.mobile;
 
-public class Hero {
+import engine.map.*;
+
+public class Hero extends MobileElement{
+
+    public Hero(Block position){
+        super(position);
+    }
 }
