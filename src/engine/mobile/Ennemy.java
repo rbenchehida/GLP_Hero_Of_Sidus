@@ -1,4 +1,10 @@
 package engine.mobile;
 
-public class Ennemy {
+import engine.map.*;
+
+public class Ennemy extends MobileElement{
+
+    public Ennemy(Block position){
+        super(position);
+    }
 }
