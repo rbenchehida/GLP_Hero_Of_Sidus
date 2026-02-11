@@ -141,8 +141,8 @@ public class MobileElementManager implements MobileInterface{
 
         }
 
-        for (Spell missile : outOfBoundSpells) {
-            spells.remove(missile);
+        for (Spell spell : outOfBoundSpells) {
+            spells.remove(spell);
         }
     }
 

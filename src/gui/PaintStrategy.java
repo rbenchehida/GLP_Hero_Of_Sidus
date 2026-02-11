@@ -30,7 +30,7 @@ public class PaintStrategy {
                 }
                 else if (columnIndex == 8 && lineIndex > 3 && lineIndex < 12) {
 
-                    graphics.setColor(Color.BLUE);
+                    graphics.setColor(new Color(164, 176, 246));
 
                 }
                 else {
