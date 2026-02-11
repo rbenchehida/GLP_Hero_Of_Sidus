@@ -1,10 +1,16 @@
 package engine.map;
 
+import engine.mobile.Spell;
+
+import java.util.HashMap;
+
 public class Map {
     private Block[][] blocks;
 
     private int lineCount;
     private int columnCount;
+
+    private HashMap<Block, Spell> spells = new HashMap<Block, Spell>();
 
     public Map(int lineCount, int columnCount) {
         init(lineCount, columnCount);
@@ -25,6 +31,10 @@ public class Map {
 
     public Block[][] getBlocks() {
         return blocks;
+    }
+
+    public HashMap<Block, Spell> getSpells() {
+            return spells;
     }
 
     public int getLineCount(){

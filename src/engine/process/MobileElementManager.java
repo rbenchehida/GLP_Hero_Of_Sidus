@@ -125,7 +125,25 @@ public class MobileElementManager implements MobileInterface{
 
     @Override
     public void moveSpells(){
+        List<Spell> outOfBoundSpells = new ArrayList<Spell>();
 
+        for (Spell spell : spells) {
+            Block position = spell.getPosition();
+
+            if (!map.isOnBorder(position)) {
+                Block newPosition = map.getBlock(position.getLine() - 1, position.getColumn());
+                spell.setPosition(newPosition);
+                map.getSpells().remove(position);
+                map.getSpells().put(newPosition, spell);
+            } else {
+                outOfBoundSpells.add(spell);
+            }
+
+        }
+
+        for (Spell missile : outOfBoundSpells) {
+            spells.remove(missile);
+        }
     }
 
     @Override
