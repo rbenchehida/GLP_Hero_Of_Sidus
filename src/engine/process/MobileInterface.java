@@ -24,4 +24,12 @@ public interface MobileInterface {
     public void moveUpEnemy();
 
     public void moveDownEnemy();
+
+    public void moveEnnemy();
+
+    public void nextRound();
+
+    public Hero getHero();
+
+    public Enemy getEnemy();
 }
