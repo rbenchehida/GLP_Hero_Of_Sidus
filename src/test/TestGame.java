@@ -1,7 +1,12 @@
 package test;
 
+import gui.MainGUI;
+
 public class TestGame {
     public static void main(String[] args){
-        System.out.println("As Salem Ahleykoum");
+        MainGUI gameGUI = new MainGUI("Hero of Sidus");
+
+        Thread gameThread = new Thread(gameGUI);
+        gameThread.start();
     }
 }

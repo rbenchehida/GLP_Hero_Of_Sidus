@@ -2,34 +2,45 @@ package engine.process;
 
 import engine.mobile.Enemy;
 import engine.mobile.Hero;
+import engine.mobile.Spell;
+
+import java.util.List;
 
 public interface MobileInterface {
 
-    public void set(Hero hero);
+    void set(Hero hero);
 
-    public void set(Enemy enemy);
+    void set(Enemy enemy);
 
-    public void moveLeftHero();
+    void moveLeftHero();
 
-    public void moveRightHero();
+    void moveRightHero();
 
-    public void moveUpHero();
+    void moveUpHero();
 
-    public void moveDownHero();
+    void moveDownHero();
 
-    public void moveLeftEnemy();
+    void moveLeftEnemy();
 
-    public void moveRightEnemy();
+    void moveRightEnemy();
 
-    public void moveUpEnemy();
+    void moveUpEnemy();
 
-    public void moveDownEnemy();
+    void moveDownEnemy();
 
-    public void moveEnnemy();
+    void moveEnnemy();
 
-    public void nextRound();
+    void addSpell(Spell spell);
 
-    public Hero getHero();
+    void generateSpells();
 
-    public Enemy getEnemy();
+    void moveSpells();
+
+    List<Spell> getSpells();
+
+    void nextRound();
+
+    Hero getHero();
+
+    Enemy getEnemy();
 }
