@@ -16,7 +16,7 @@ public class GameBuilder {
         MobileInterface manager = new MobileElementManager(map);
 
         initializeHero(map, manager);
-        initializeEnnemy(map, manager);
+        initializeEnemy(map, manager);
 
         return manager;
     }
@@ -27,8 +27,8 @@ public class GameBuilder {
         manager.set(hero);
     }
 
-    private static void initializeEnnemy(Map map, MobileInterface manager){
-        Block block = map.getBlock(GameConfiguration.LINE_COUNT - 1, (GameConfiguration.COLUMN_COUNT - 1) / 2);
+    private static void initializeEnemy(Map map, MobileInterface manager){
+        Block block = map.getBlock(GameConfiguration.LINE_COUNT - 8, (GameConfiguration.COLUMN_COUNT - 1) / 2);
         Enemy enemy = new Enemy(block);
         manager.set(enemy);
     }

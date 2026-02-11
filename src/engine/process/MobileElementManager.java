@@ -99,7 +99,7 @@ public class MobileElementManager implements MobileInterface{
     @Override
     public void moveEnemy(){
         Random rand = new Random();
-        int randomChoice = rand.nextInt(3);
+        int randomChoice = rand.nextInt(4);
         switch (randomChoice){
             case 0 :
                 moveDownEnemy();
