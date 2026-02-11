@@ -5,6 +5,7 @@ import engine.map.Block;
 import engine.map.Map;
 import engine.mobile.Enemy;
 import engine.mobile.Hero;
+import engine.mobile.Spell;
 
 import java.awt.*;
 
