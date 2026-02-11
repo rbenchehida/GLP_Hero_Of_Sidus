@@ -1,4 +1,27 @@
 package engine.process;
 
+import engine.mobile.Enemy;
+import engine.mobile.Hero;
+
 public interface MobileInterface {
+
+    public void set(Hero hero);
+
+    public void set(Enemy enemy);
+
+    public void moveLeftHero();
+
+    public void moveRightHero();
+
+    public void moveUpHero();
+
+    public void moveDownHero();
+
+    public void moveLeftEnemy();
+
+    public void moveRightEnemy();
+
+    public void moveUpEnemy();
+
+    public void moveDownEnemy();
 }
