@@ -1,9 +1,9 @@
 package engine.process;
 
 import engine.map.Block;
+import engine.map.Map;
 
 import config.GameConfiguration;
-import engine.map.Block;
 import engine.mobile.*;
 
 import java.util.*;
@@ -68,22 +68,42 @@ public class MobileElementManager implements MobileInterface{
 
     @Override
     public void moveLeftEnemy(){
+        Block position = enemy.getPosition();
 
+        if (position.getColumn() > 0) {
+            Block newPosition = map.getBlock(position.getLine(), position.getColumn() - 1);
+            enemy.setPosition(newPosition);
+        }
     }
 
     @Override
     public void moveRightEnemy(){
+        Block position = enemy.getPosition();
 
+        if (position.getColumn() < GameConfiguration.COLUMN_COUNT - 1) {
+            Block newPosition = map.getBlock(position.getLine(), position.getColumn() + 1);
+            enemy.setPosition(newPosition);
+        }
     }
 
     @Override
     public void moveUpEnemy(){
+        Block position = enemy.getPosition();
 
+        if (position.getLine() > 0) {
+            Block newPosition = map.getBlock(position.getLine() - 1, position.getColumn());
+            enemy.setPosition(newPosition);
+        }
     }
 
     @Override
     public void moveDownEnemy(){
+        Block position = enemy.getPosition();
 
+        if (position.getLine() < GameConfiguration.LINE_COUNT - 1) {
+            Block newPosition = map.getBlock(position.getLine() + 1, position.getColumn());
+            enemy.setPosition(newPosition);
+        }
     }
 
     @Override
