@@ -1,9 +1,15 @@
 package gui;
 
 import engine.map.Map;
+import engine.mobile.Enemy;
+import engine.mobile.Hero;
 import engine.process.MobileInterface;
+import engine.mobile.Spell;
 
-public class GameDisplay {
+import javax.swing.*;
+import java.awt.*;
+
+public class GameDisplay extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
@@ -16,5 +22,19 @@ public class GameDisplay {
         this.manager = manager;
     }
 
+    @Override
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        paintStrategy.paint(map, g);
 
+        Hero hero = manager.getHero();
+        paintStrategy.paint(hero, g);
+
+        Enemy enemy = manager.getEnemy();
+        paintStrategy.paint(enemy, g);
+
+        for(Spell spell : manager.getSpells()){
+            paintStrategy.paint(spell, g);
+        }
+    }
 }

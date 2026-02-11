@@ -3,7 +3,7 @@ package engine.process;
 import engine.map.Block;
 
 import config.GameConfiguration;
-import engine.map.Block;
+import engine.map.Map;
 import engine.mobile.*;
 
 import java.util.*;
@@ -13,26 +13,16 @@ public class MobileElementManager implements MobileInterface{
 
     private Hero hero;
     private Enemy enemy;
+    private List<Spell> spells = new ArrayList<Spell>();
 
     public MobileElementManager(Map map) {
         this.map = map;
     }
 
     @Override
-    public void set(Hero hero) {
-        this.hero = hero;
-    }
-
-    @Override
-    public void set(Enemy enemy) {
-        this.enemy = enemy;
-    }
-
-
-    @Override
     public void moveLeftHero(){
         Block position = hero.getPosition();
-        if (position.getColumn() < GameConfiguration.COLUMN_COUNT - 1){
+        if (position.getColumn() > 0){
             Block newPosition = map.getBlock(position.getLine(), position.getColumn() -1);
             hero.setPosition(newPosition);
         }
@@ -51,7 +41,7 @@ public class MobileElementManager implements MobileInterface{
     @Override
     public void moveUpHero(){
         Block position = hero.getPosition();
-        if (position.getLine() < GameConfiguration.LINE_COUNT - 1){
+        if (position.getLine() > 0){
             Block newPosition = map.getBlock(position.getLine() + 1, position.getColumn() );
             hero.setPosition(newPosition);
         }
@@ -68,32 +58,80 @@ public class MobileElementManager implements MobileInterface{
 
     @Override
     public void moveLeftEnemy(){
+        Block position = enemy.getPosition();
 
+        if (position.getColumn() > 0) {
+            Block newPosition = map.getBlock(position.getLine(), position.getColumn() - 1);
+            enemy.setPosition(newPosition);
+        }
     }
 
     @Override
     public void moveRightEnemy(){
+        Block position = enemy.getPosition();
 
+        if (position.getColumn() < GameConfiguration.COLUMN_COUNT - 1) {
+            Block newPosition = map.getBlock(position.getLine(), position.getColumn() + 1);
+            enemy.setPosition(newPosition);
+        }
     }
 
     @Override
     public void moveUpEnemy(){
+        Block position = enemy.getPosition();
 
+        if (position.getLine() > 0) {
+            Block newPosition = map.getBlock(position.getLine() - 1, position.getColumn());
+            enemy.setPosition(newPosition);
+        }
     }
 
     @Override
     public void moveDownEnemy(){
+        Block position = enemy.getPosition();
 
+        if (position.getLine() < GameConfiguration.LINE_COUNT - 1) {
+            Block newPosition = map.getBlock(position.getLine() + 1, position.getColumn());
+            enemy.setPosition(newPosition);
+        }
     }
 
     @Override
     public void moveEnnemy(){
+        Random rand = new Random();
+        int randomChoice = rand.nextInt(3);
+        switch (randomChoice){
+            case 0 :
+                moveDownEnemy();
+                break;
+            case 1:
+                moveUpEnemy();
+                break;
+            case 2:
+                moveRightEnemy();
+                break;
+            case 3 :
+                moveLeftEnemy();
+                break;
+        }
+    }
+
+    @Override
+    public void generateSpells(){
+        Block position = hero.getPosition();
+        Spell spell = new Spell(position);
+        addSpell(spell);
+    }
+
+    @Override
+    public void moveSpells(){
 
     }
 
     @Override
     public void nextRound(){
         moveEnnemy();
+        moveSpells();
     }
 
     @Override
@@ -104,5 +142,25 @@ public class MobileElementManager implements MobileInterface{
     @Override
     public Enemy getEnemy(){
         return enemy;
+    }
+
+    @Override
+    public List<Spell> getSpells(){
+        return spells;
+    }
+
+    @Override
+    public void addSpell(Spell spell){
+        spells.add(spell);
+    }
+
+    @Override
+    public void set(Hero hero) {
+        this.hero = hero;
+    }
+
+    @Override
+    public void set(Enemy enemy) {
+        this.enemy = enemy;
     }
 }
