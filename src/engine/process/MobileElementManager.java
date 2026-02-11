@@ -42,7 +42,7 @@ public class MobileElementManager implements MobileInterface{
     public void moveUpHero(){
         Block position = hero.getPosition();
         if (position.getLine() > 0){
-            Block newPosition = map.getBlock(position.getLine() + 1, position.getColumn() );
+            Block newPosition = map.getBlock(position.getLine() - 1, position.getColumn() );
             hero.setPosition(newPosition);
         }
     }
@@ -51,7 +51,7 @@ public class MobileElementManager implements MobileInterface{
     public void moveDownHero(){
         Block position = hero.getPosition();
         if (position.getLine() < GameConfiguration.LINE_COUNT - 1){
-            Block newPosition = map.getBlock(position.getLine() - 1, position.getColumn() );
+            Block newPosition = map.getBlock(position.getLine() + 1, position.getColumn() );
             hero.setPosition(newPosition);
         }
     }
@@ -97,7 +97,7 @@ public class MobileElementManager implements MobileInterface{
     }
 
     @Override
-    public void moveEnnemy(){
+    public void moveEnemy(){
         Random rand = new Random();
         int randomChoice = rand.nextInt(3);
         switch (randomChoice){
@@ -130,7 +130,7 @@ public class MobileElementManager implements MobileInterface{
 
     @Override
     public void nextRound(){
-        moveEnnemy();
+        moveEnemy();
         moveSpells();
     }
 

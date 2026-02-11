@@ -28,7 +28,7 @@ public interface MobileInterface {
 
     void moveDownEnemy();
 
-    void moveEnnemy();
+    void moveEnemy();
 
     void addSpell(Spell spell);
 

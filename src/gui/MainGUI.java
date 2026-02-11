@@ -4,13 +4,14 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
 import config.GameConfiguration;
+import engine.process.GameBuilder;
 import engine.process.MobileInterface;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
-import java.util.Map;
+import engine.map.Map;
 
 public class MainGUI extends JFrame implements Runnable{
 
@@ -31,6 +32,29 @@ public class MainGUI extends JFrame implements Runnable{
 
     private void init(){
 
+        Container contentPane = getContentPane();
+        contentPane.setLayout(new BorderLayout());
+
+        KeyControls keyControls = new KeyControls();
+        JTextField textField = new JTextField();
+        textField.addKeyListener(keyControls);
+        contentPane.add(textField, BorderLayout.SOUTH);
+
+        map = GameBuilder.buildMap();
+        manager = GameBuilder.buildInitMobile(map);
+        dashboard = new GameDisplay(map, manager);
+
+        MouseControls mouseControls = new MouseControls();
+        dashboard.addMouseListener(mouseControls);
+
+        dashboard.setPreferredSize(preferredSize);
+        contentPane.add(dashboard, BorderLayout.CENTER);
+
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        pack();
+        setVisible(true);
+        setPreferredSize(preferredSize);
+        setResizable(false);
     }
 
     @Override
