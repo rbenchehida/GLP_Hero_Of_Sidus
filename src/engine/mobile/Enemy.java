@@ -2,9 +2,9 @@ package engine.mobile;
 
 import engine.map.*;
 
-public class Ennemy extends MobileElement{
+public class Enemy extends MobileElement{
 
-    public Ennemy(Block position){
+    public Enemy(Block position){
         super(position);
     }
 }

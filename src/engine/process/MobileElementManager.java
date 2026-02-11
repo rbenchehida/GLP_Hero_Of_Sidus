@@ -8,6 +8,60 @@ public class MobileElementManager implements MobileInterface{
     private Map map;
 
     private Hero hero;
-    private Ennemy ennemy;
+    private Enemy enemy;
 
+    public MobileElementManager(Map map) {
+        this.map = map;
+    }
+
+    @Override
+    public void set(Hero hero) {
+        this.hero = hero;
+    }
+
+    @Override
+    public void set(Enemy enemy) {
+        this.enemy = enemy;
+    }
+
+
+    @Override
+    public void moveLeftHero(){
+
+    }
+
+    @Override
+    public void moveRightHero(){
+
+    }
+
+    @Override
+    public void moveUpHero(){
+
+    }
+
+    @Override
+    public void moveDownHero(){
+
+    }
+
+    @Override
+    public void moveLeftEnemy(){
+
+    }
+
+    @Override
+    public void moveRightEnemy(){
+
+    }
+
+    @Override
+    public void moveUpEnemy(){
+
+    }
+
+    @Override
+    public void moveDownEnemy(){
+
+    }
 }
