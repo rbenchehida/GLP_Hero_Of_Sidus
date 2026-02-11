@@ -1,6 +1,6 @@
 package engine.mobile;
 
-import engine.map.*;
+import engine.map.Block;
 
 public class Enemy extends MobileElement{
 

@@ -1,5 +1,6 @@
 package engine.process;
 
+import engine.map.Block;
 import engine.mobile.*;
 
 import java.util.*;
@@ -63,5 +64,25 @@ public class MobileElementManager implements MobileInterface{
     @Override
     public void moveDownEnemy(){
 
+    }
+
+    @Override
+    public void moveEnnemy(){
+
+    }
+
+    @Override
+    public void nextRound(){
+        moveEnnemy();
+    }
+
+    @Override
+    public Hero getHero(){
+        return hero;
+    }
+
+    @Override
+    public Enemy getEnemy(){
+        return enemy;
     }
 }

@@ -35,5 +35,33 @@ public class Map {
         return columnCount;
     }
 
+    public Block getBlock(int line, int column) {
+        return blocks[line][column];
+    }
+
+    public boolean isOnTop(Block block) {
+        int line = block.getLine();
+        return line == 0;
+    }
+
+    public boolean isOnBottom(Block block) {
+        int line = block.getLine();
+        return line == lineCount - 1;
+    }
+
+    public boolean isOnLeftBorder(Block block) {
+        int column = block.getColumn();
+        return column == 0;
+    }
+
+    public boolean isOnRightBorder(Block block) {
+        int column = block.getColumn();
+        return column == columnCount - 1;
+    }
+
+    public boolean isOnBorder(Block block) {
+        return isOnTop(block) || isOnBottom(block) || isOnLeftBorder(block) || isOnRightBorder(block);
+    }
+
 
 }
