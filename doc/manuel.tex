@@ -1,0 +1,196 @@
+\newpage
+\section{Manuel Utilisateur}
+
+\subsection{Démarrage et Menu Principal}
+Au lancement du jeu, l'interface utilisateur geree par notre moteur graphique affiche le menu principal. Cet ecran permet au joueur d'instancier une nouvelle partie, de charger une progression existante (via le systeme de serialisation des fichiers \texttt{.dat} géré par le \textit{SaveManager}) ou de quitter l'application.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image_849f23.png} 
+    \caption{Menu principal du jeu}
+    \label{fig:menu_principal}
+\end{figure}
+
+\subsection{Interface en jeu (HUD) et Statistiques}
+Une fois sur la carte, le HUD (Head-Up Display) superpose les informations vitaux du heros en temps reel. Les jauges visuelles refletent directement les donnees de la classe \texttt{Stats} du personnage : la barre rouge pour les Points de Vie (HP) et la barre bleue pour les Points de Mana (MP). 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image1.png}
+    \caption{Interface utilisateur (HUD) affichant la sante et le mana}
+    \label{fig:hud}
+\end{figure}
+
+\subsection{Exploration et Rendu de la Carte}
+Le monde est construit a partir de tuiles (Tilemaps \texttt{.tmx}). Le joueur explore differents biomes de maniere fluide. Le systeme gere les collisions dynamiques avec les decors (murs, eau, arbres) pour restreindre les deplacements aux zones praticables. Les transitions d'une carte a l'autre (ex: entrer dans une maison) sont gerees dynamiquement par le moteur.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image4.png}
+    \caption{Exploration d'un environnement exterieur}
+    \label{fig:exploration}
+\end{figure}
+
+\subsection{Inventaire et Consommables}
+Le menu de l'inventaire repertorie tous les objets acquis (armes, armures, potions). L'architecture distingue les objets equipables des consommables. Par exemple, l'utilisation d'une Potion de Soin (\texttt{HealthPotion}) invoque une methode qui restaure instantanement une portion des HP du heros et decremente la quantite dans l'inventaire.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image3.png}
+    \caption{Interface de l'inventaire et des objets}
+    \label{fig:inventaire}
+\end{figure}
+
+\subsection{Gestion Avancee de l'Equipement}
+Dans l'onglet Equipement, le joueur peut assigner des armes (pour augmenter les degats d'attaque) et des armures (pour ameliorer la defense). Les statistiques de l'equipement modifient dynamiquement les attributs de base du heros, influencant directement le calcul des degats lors des combats.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image_84985e.png}
+    \caption{Ecran d'equipement du Heros}
+    \label{fig:equipement}
+\end{figure}
+
+\subsection{Interaction et Systeme de Dialogue}
+L'interaction avec les PNJ (Personnages Non Joueurs) met le jeu en pause et affiche une boite de dialogue. Le systeme affiche le texte lettre par lettre ainsi que le visage (\textit{Faceset}) correspondant a l'entite, enrichissant la narration et l'immersion.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image_849821.png}
+    \caption{Boite de dialogue lors d'une interaction}
+    \label{fig:dialogue}
+\end{figure}
+
+\subsection{Commerce (Marchands)}
+Le joueur peut depenser les pieces d'or accumulees aupres des marchands. L'interface de boutique liste les objets disponibles a la vente avec leur prix. Le \textit{ShopManager} verifie le solde du joueur avant d'autoriser la transaction et de transferer l'objet achete dans l'inventaire.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image_84945d.png}
+    \caption{Interface de magasin pour l'achat et la vente}
+    \label{fig:magasin}
+\end{figure}
+
+\subsection{Auberge et Services de Soin}
+Outre les potions, le heros peut recuperer ses forces en interagissant avec des PNJ specifiques comme l'aubergiste ou l'infirmiere. Contre une certaine somme d'or, une fonction de soin complet reinitialise les jauges de HP et de MP a leur valeur maximale.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image23.png}
+    \caption{Restauration des statistiques aupres d'un PNJ}
+    \label{fig:soin_pnj}
+\end{figure}
+
+\subsection{Systeme de Quetes}
+Les \textit{Quest Givers} proposent des missions au joueur. Une fois acceptee, la quete passe au statut "Actif". Le \textit{QuestManager} ecoute les evenements du jeu (comme la mort d'un monstre specifique) pour mettre a jour les objectifs. Valider une quete octroie de l'experience et des recompenses.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image_84983e.png}
+    \caption{Suivi et mise a jour des objectifs de quete}
+    \label{fig:quete}
+\end{figure}
+
+\subsection{Combats et Intelligence Artificielle}
+Le \textit{CombatManager} orchestre les affrontements. Les ennemis (comme les \textit{Slimes} ou les monstres) sont geres par une Intelligence Artificielle (\textit{AIManager}) qui dicte leurs deplacements et leurs attaques en fonction de la proximite du heros.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image_84943d.png}
+    \caption{Phase de combat contre des ennemis sur la carte}
+    \label{fig:combat}
+\end{figure}
+
+\subsection{Sortileges et Magie}
+Le heros peut utiliser des sorts pour attaquer a distance ou se soutenir. L'incantation d'un sort offensif (comme la boule de feu) genere un \textit{Projectile} gerant sa propre trajectoire et ses collisions, tout en consommant du mana.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image_849858.png}
+    \caption{Utilisation de la magie en combat}
+    \label{fig:magie}
+\end{figure}
+
+\subsection{Effets de Statut (Alterations d'etat)}
+Les attaques magiques peuvent infliger des effets de statut complexes, programmes via la classe \textit{StatusEffect}. Par exemple, l'effet \textit{Burn} (Brulure) inflige des degats repetes sur la duree, tandis que \textit{Freeze} (Gel) immobilise l'entite temporairement. Le sort \textit{Shield} applique quant a lui un buff defensif reduisant les degats subis.
+
+\subsection{Recolte de Butin (Loot et Coffres)}
+A la mort d'un ennemi, celui-ci peut instancier un \textit{LootItem} sur la carte. De meme, le monde contient des coffres interactifs. Interagir avec ces elements declenche leur ouverture, jouant un effet sonore specifique et ajoutant les objets ou l'or directement a l'inventaire du joueur.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/image_849856.png}
+        \caption{Ouverture d'un coffre au tresor}
+    \end{minipage}\hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/image_849477.png}
+        \caption{Ramassage de butin apres un combat}
+    \end{minipage}
+\end{figure}
+
+\subsection{Montee de Niveau (Systeme d'Experience)}
+Accumuler de l'experience via les quetes et les combats permet de franchir des paliers de niveau. La classe \textit{Level} recalcule alors les statistiques de base du heros : augmentation des points de vie maximum, des degats et de la defense, accompagnee d'une notification visuelle a l'ecran.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image_84985b.png}
+    \caption{Notification de montee de niveau}
+    \label{fig:level_up}
+\end{figure}
+
+\subsection{Combats de Boss}
+Les boss sont des entites heritant de la classe ennemie standard, mais dotes de statistiques lourdement augmentees, de capacites uniques et d'une barre de vie mise en evidence. Leur defaite constitue souvent la conclusion d'un donjon ou d'un pan de l'histoire.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image_849876.png}
+    \caption{Affrontement contre un Boss}
+    \label{fig:boss}
+\end{figure}
+
+\subsection{Historique des Actions (Logs UI)}
+Pour ne rater aucune information, le systeme integre un afficheur de messages (\textit{UIMessage}). Celui-ci liste dynamiquement les dernieres actions marquantes en bas de l'ecran : degats subis, objets ramasses, ou statut des quetes, avant de s'estomper.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image_84947b.png}
+    \caption{Journal des evenements en temps reel}
+    \label{fig:logs_ui}
+\end{figure}
+
+\subsection{Menu Pause et Sauvegarde}
+Le joueur peut interrompre la boucle principale du jeu via le menu Pause. C'est egalement d'ici qu'il peut acceder a l'interface de sauvegarde. Le \textit{SaveManager} va alors serialiser l'etat actuel du jeu (inventaire, statistiques, position) dans un fichier pour securiser la progression.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/image_849f5c.png}
+        \caption{Le menu Pause figeant l'action}
+    \end{minipage}\hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/image_849879.png}
+        \caption{Interface de sauvegarde des donnees}
+    \end{minipage}
+\end{figure}
+
+\subsection{Conditions de Fin (Victoire et Game Over)}
+Le moteur surveille continuellement l'etat du heros. Si ses points de vie tombent a zero, la boucle de jeu bascule sur l'ecran de \textit{Game Over}. A l'inverse, si l'objectif final est accompli, l'ecran de Victoire celebre la reussite du joueur, lui proposant de retourner au menu principal.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/image_849f60.png}
+        \caption{Ecran de defaite (Game Over)}
+    \end{minipage}\hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/image_849f63.png}
+        \caption{Ecran de Victoire}
+    \end{minipage}
+\end{figure}

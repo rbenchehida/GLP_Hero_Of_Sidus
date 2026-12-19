@@ -1,0 +1,23 @@
+\newpage
+\section{Déroulement du projet}
+\label{sec:deroulement}
+
+\paragraph{} Dans cette section, nous decrivons la methodologie adoptée pour la realisation de ce projet en equipe. La conception d'un jeux d'aventure tel que Sidus necessite une coordination etroite pour faire converger la logique metier, le rendu graphique et la gestion des ressources. Nous detailons ici les phases de developpement ainsi que la repartition equitable des responsabilites entre Rayane, Youssef et Bilal.
+
+\subsection{Realisation du projet par etapes}
+
+\paragraph{} Notre projet s'est articulé autour d'un cycle de developpement iteratif et incremental, s'etalant sur plusieurs mois. La premiere phase a été consacrée à l'analyse fonctionelle et à la redaction du cahier des charges, definissant le perimetre narratif (l'eveil du heros face à Garmadon) et les contrainte techniques (absence de \textit{scrolling}). Une fois les base posé, nous avons procedé à la mise en place de l'architecture MVC et de la boucle de jeux (\textit{Game Loop}) principale. Cette etape critique a permit de valider la fluidite du moteur avant d'y integrer des systemes plus complexes.
+
+\paragraph{} La seconde phase a concerné l'implementation des mecaniques de base : le deplacement du heros, la gestion des collision par le \texttt{CollisionManager} et le chargement des carte via Tiled. Ce n'est qu'une fois ces fondation stabilisé que nous avons entamé la phase de densification du contenu. Cette troisieme etape a vu l'ajout du systeme de combat, de l'IA des ennemi geree par l'\texttt{AIManager}, et de l'interface utilisateur complexe incluant l'inventaire et les boutique. Enfin, la phase de polissage a permis d'integrer l'ambiance sonor via le \texttt{SoundManager} et de realiser des test unitaires rigoureux pour garantir l'absence de bug majeur.
+
+\subsection{Repartition des taches, communication et integration}
+
+\paragraph{} La charge de travail a été segmenté de maniere à ce que chaque membre de l'equipe soit responsable d'un pilier du projet, tout en participant activement à l'integration global. 
+
+\begin{itemize}
+    \item \textbf{Rayane (Lead Technique et Logique) :} Il a pris en charge la conception du coeur du moteur (\texttt{engine.process}). Son travail s'est concentré sur la logique de combat complexe au sein du \texttt{CombatManager}, le developpement de l'intelligence artificiel des ennemi et la gestion des etat globaux du jeux. Il a egalement assuré la coherence du \textit{Lore} et la scenarisation des quetes principales.
+    \item \textbf{Youssef (Architecte de Donnée et Monde) :} Il a été responsable de la persistance et de la structur du monde. Cela inclu le systeme de sauvegarde et de chargement (\texttt{SaveManager}), ainsi que l'integration technique des carte au format \texttt{.tmx}. Youssef a egalement modelisé la hierarchie des objet et des equipement dans le package \texttt{data.item}, garantissant une base de donné d'objet evolutive.
+    \item \textbf{Bilal (UX/UI Designer et Audio) :} Il s'est occupe de toute la partie visible et sonor de l'application (\texttt{gui}). Il a conçu le \texttt{PaintStrategy} pour gerer les differente couche de rendu, a developpé les interface de menu (Principal, Pause, Inventaire) et a implementé le HUD dynamique incluant les jauge de vie et de mana. Bilal a egalement gere l'integration des asset audio et la spatialisation sonore via le \texttt{SoundManager}.
+\end{itemize}
+
+\paragraph{} Pour coordonner ces developpement, nous avons utilisé \textbf{Git} comme outil de gestion de version, ce qui a facilité l'integration reguliere du code et la resolution des conflit. La communication s'est faite via des reunion hebdomadaire et l'utilisation d'une plateforme de messagerie instantané pour les ajustement rapide. Cette organisation rigoureuse nous a permit de maintenir une cadence de production constant et de respecter les delai imparti pour la remise du rapport final.

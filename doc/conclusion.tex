@@ -1,0 +1,48 @@
+\newpage
+\section{Conclusion et perspectives}
+Dans cette section, nous résumons la réalisation du projet et nous présentons également les extensions
+et améliorations possibles du projet.
+
+\subsection{Résumé du travail réalisé}
+
+Un jeu d'aventure 2D complet, nommé \textit{Hero of Sidius}, a été dévelopé en respectant les
+contraintes imposées (absence de scrolling, transition par tableau). Le joueur incarne un héro
+amnésique qui doit retrouver ses pouvoirs et affronter le Roi Démon Garmadon. L'application
+propose une carte générée à partir de fichiers Tiled, un système de quêtes, des combats en temps
+réel avec IA de poursuite, un inventaire, des sorts (feu, bouclier, soin), des PNJ marchands,
+des auberges et un système de sauvegarde. Malgrès quelques difficultés rencontrées sur la gestion
+des collisions et l’équilibrage des dégats, le projet est fonctionnel et jouable du début à la fin.
+
+Les principaux défis techniques ont été la synchronisation des animations, la gestion des états
+de jeu (pause, inventaire, combat) et l’équilibrage des statistiques pour que la difficulté soit
+progressive sans être frustrante. Le résultat final propose une expérience complète d’une dizaine
+de minutes de jeu.
+
+\subsection{Améliorations possibles du projet}
+
+
+Si nous avions disposé de plus de temps, plusieurs ajouts auraient pu être réaliser :
+
+\begin{itemize}
+    \item \textbf{Un sort de glace} : pour compléter l’arsenal magique (feu, soin, bouclier) et
+    permettre des stratégies de ralentissement des ennemis, voir même de gel temporaire.
+    \item \textbf{Un monde de glace} : un nouveau biome avec ses propres tuiles, ennemis (yetis,
+    golems de glace) et un boss thématique. Cela aurait diversifié les environnements et
+    augmenté la durée de vie.
+    \item \textbf{Des quêtes secondaires} : au-delà des missions principales (tuer X monstres,
+    récupérer un grimoire), des contrats optionnels donnant des récompenses uniques (armes,
+    consommables) pour motiver l’exploration.
+    \item \textbf{Amélioration des hitboxs} : actuellement, les zones de collision sont parfois
+    trop imprécises, notamment contre les boss de grande taille (par exemple le slime géant).
+    Une refonte avec des boîtes de collision épousant mieux le sprite rendrait les combats plus justes.
+    \item \textbf{Ajout de SFX et de musiques adaptées} : chaque biome aurait sa propre ambiance
+    sonore (forêt paisible, désert venteux, monde de glace cristallin). Les actions
+    (attaques, sorts, ouverture de coffre, dialogue) seraient doublées d’effets sonores pour
+    renforcer l’immersion.
+    \item \textbf{Un système de craft} : permettre au joueur de fabriquer des potions ou des
+    équipements à partir de ressources récupérées sur les ennemis ou dans l’environnement.
+    \item \textbf{Un mode difficile} : débloquable après une première victoire, augmentant les
+    dégâts des ennemis et réduisant les soins disponibles.
+\end{itemize}
+
+Ces pistes constitueront d’excellents axes d’évolution pour une version ultérieure du jeu.

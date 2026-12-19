@@ -1,0 +1,209 @@
+\newpage
+\section{Conception et mise en œuvre}
+\label{sec:impl}
+
+\paragraph{} Cette section constitue le cœur technique de notre rapport. Elle detaille l'architecture logicielle, les patrons de conception (\textit{Design Patterns}) utilisés, ainsi que la modélisation mathématique des systemes de jeux. L'objectif est de demontrer la robustesse de notre implementation realisé en Java.
+
+% ============================================================
+\subsection{Architecture globale du logiciel}
+% ============================================================
+
+\paragraph{} Afin de garantir la modularité et la maintenabilité du code, nous avons adopté une architecture structuré en packages distincts, respectant le patron de conception \textbf{MVC} (Modele-Vue-Controleur).
+
+\begin{itemize}
+    \item \textbf{Modele (\texttt{engine}) :} Regroupe la logique metier, la simulation physique et les structures de données (statistique, inventaire, gestion de la carte).
+    \item \textbf{Vue (\texttt{gui}) :} Gere exclusivement le rendu graphique via une strategie de dessin optimisé (\textit{Double Buffering}) et la gestion des menu.
+    \item \textbf{Controleur (\texttt{controller}) :} Capture les interruptions materielle (clavier/souris) et les traduit en commandes pour le moteur.
+\end{itemize}
+
+\paragraph{} Cette separation est illustré par le schema d'architecture suivant, mettant en evidence le flux d'informations entre les gestionnaires (\textit{Managers}) et les interfaces utilisateur.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=20cm,height=16cm,keepaspectratio]{images/schema_architecture.png}
+    \caption{Diagramme abstrait de l'architecture logicielle MVC de Sidus}
+    \label{fig:architecture}
+\end{figure}
+
+% ============================================================
+\subsection{Classes de données}
+% ============================================================
+
+\paragraph{} La modélisation des données repose sur des principes avancés de POO, notamment l'encapsulation et le polymorphisme. Le diagramme de classe de la figure \ref{fig:uml} presente les relations entre les principales entité du domaine.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=18cm,height=10cm,keepaspectratio]{images/diagramme_classes.png}
+    \includegraphics[width=8cm,height=4cm,keepaspectratio]{images/diagramme_classes_2.png}
+     \includegraphics[width=8cm,height=4cm,keepaspectratio]{images/diagramme_classes_3.png}
+    \caption{Diagramme de classes UML simplifié des entités principales}
+    \label{fig:uml}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Gestion des statistiques :} La classe \texttt{Stats} centralise les attributs vital. Nous y avons implementé une logique de \textit{clamping} pour garantir l'intégrité des données (ex : PV compris entre 0 et Max).
+    \item \textbf{Hiérarchie des objets :} Grace à l'heritage, nous traitons de maniere générique les equipements (\texttt{Weapon}, \texttt{Armor}) et les consommable (\texttt{Potion}) derivant de la classe abstraite \texttt{Item}.
+    \item \textbf{Progression du joueur :} Le systeme d'experience suit une courbe geometrique pour l'experience requise ($XP_{req}$) definie par la formule \ref{eq:xp_scaling} :
+\end{itemize}
+
+\begin{equation}
+XP_{n+1} = \lfloor XP_n \times 1.5 \rfloor
+\label{eq:xp_scaling}
+\end{equation}
+
+% ============================================================
+\subsection{IHM Graphique}
+% ============================================================
+
+\paragraph{} Conformément aux consignes, cette sous-section decrit la conception abstraite de l'interface sans capture d'ecran logicielles. L'IHM est piloté par le patron \textbf{Strategy} au sein de \texttt{PaintStrategy}, delegant le rendu aux classes \texttt{MapRenderer} et \texttt{EntityRenderer}.
+
+\subsubsection{Machine à etats des fenetres}
+
+\paragraph{} L'enchainement des ecrans du jeu est modelisé par une machine à etats finis dont le schema abstrait est presenté en figure \ref{fig:etats}. Les etats principaux sont les suivants :
+
+\begin{itemize}
+    \item \textbf{MENU\_PRINCIPAL :} Ecran d'accueil permettant de demarrer une partie, de charger une sauvegarde ou de quitter.
+    \item \textbf{EN\_JEU :} Etat actif de la simulation ; reçoit les entrées clavier/souris via le \texttt{Controller}.
+    \item \textbf{PAUSE :} Suspension de la boucle de jeux ; l'affichage est figé et un menu de pause est superposé.
+    \item \textbf{INVENTAIRE :} Sous-etat de EN\_JEU ; la simulation est suspendue et l'interface d'inventaire est ouverte.
+    \item \textbf{GAME\_OVER :} Declenché lorsque les PV du heros atteignent 0 ; propose de recommencer ou de revenir au menu.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=20cm,height=15cm,keepaspectratio]{images/schema_etats.png}
+    \caption{Diagramme abstrait de la machine à états des écrans de Sidus}
+    \label{fig:etats}
+\end{figure}
+
+\subsubsection{Systeme de couches et superposition}
+
+\paragraph{} Le rendu est organisé en couches (\textit{layers}) pour gerer la profondeur :
+\begin{enumerate}
+    \item \textbf{Couche de fond :} Dessin des tuile de la carte via le parseur TMX.
+    \item \textbf{Couche dynamique :} Affichage des entité mobiles et des projectiles.
+    \item \textbf{Couche d'interface (HUD) :} Superposition des barres de vie et de mana. Pour la fiole de mana, nous utilisons un masque de decoupe (\textit{Clip}) dont la hauteur $H$ est calculé proportionnellement :
+\end{enumerate}
+
+\begin{equation}
+H_{fill} = \frac{MP_{actuel}}{MP_{max}} \times H_{totale}
+\label{eq:clipping_mana}
+\end{equation}
+
+% ============================================================
+\subsection{Conception des traitements (processus)}
+% ============================================================
+
+\paragraph{} Les traitements sont decentralisés dans des gestionnaires specialisé (\textit{Managers}) coordonné par un mediateur, le \texttt{MobileElementManager}.
+
+% -----------------------------------------------------------
+\subsubsection{Parsing et chargement de la carte (TMX)}
+% -----------------------------------------------------------
+
+\paragraph{} La carte du jeu est decrite dans un fichier au format \textbf{TMX} (Tiled Map XML). Au demarrage, le \texttt{MapManager} parcourt ce fichier pour instancier les tuiles, les zones de collision et les points d'apparition des entités. L'algorithme \ref{algo:tmx} resume cette procedure.
+
+\begin{algorithm}
+\caption{Chargement d'une carte TMX}
+\label{algo:tmx}
+\begin{algorithmic}
+\REQUIRE Chemin du fichier \texttt{map.tmx}
+\ENSURE Grille de tuiles et liste d'entités initialisées
+\STATE Ouvrir et parser le fichier XML
+\FOR{chaque \texttt{<layer>} dans le fichier}
+    \FOR{chaque tuile \texttt{<tile>}}
+        \STATE Instancier la tuile avec sa texture et ses propriétés de collision
+        \STATE Ajouter à la grille \texttt{TileMap[ligne][colonne]}
+    \ENDFOR
+\ENDFOR
+\FOR{chaque \texttt{<objectgroup>} dans le fichier}
+    \STATE Instancier l'entité correspondante (ennemi, PNJ, objet)
+    \STATE Ajouter à \texttt{EntityManager}
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+% -----------------------------------------------------------
+\subsubsection{Physique et Collisions AABB}
+% -----------------------------------------------------------
+
+\paragraph{} La detection d'impact entre projectiles et entité utilise l'algorithme \textbf{AABB} (\textit{Axis-Aligned Bounding Box}). Une collision est validé si la distance absolue sur les deux axes est inferieure à la demi-taille de la boite de collision :
+
+\begin{equation}
+Collision \iff |x_1 - x_2| < \frac{w}{2} \land |y_1 - y_2| < \frac{h}{2}
+\label{eq:aabb_formula}
+\end{equation}
+
+% -----------------------------------------------------------
+\subsubsection{Système de combat et calcul des dégâts}
+% -----------------------------------------------------------
+
+\paragraph{} Lorsqu'une collision est detecté entre un projectile (ou une arme) et une entité adverse, les degats infligés $D$ sont calculés selon la formule \ref{eq:degats}, qui prend en compte l'attaque de la source et la defense de la cible :
+
+\begin{equation}
+D = \max\!\left(1,\; ATK_{source} - DEF_{cible}\right)
+\label{eq:degats}
+\end{equation}
+
+\paragraph{} La valeur minimale de 1 garantie qu'une attaque inflige toujours au moins un point de degat, evitant ainsi les situations bloquantes. Les PV de la cible sont ensuite mis à jour via la methode \texttt{Stats.takeDamage(D)}, laquelle applique le \textit{clamping} decrit en section \ref{sec:impl}.
+
+% -----------------------------------------------------------
+\subsubsection{Intelligence Artificielle et Poursuite}
+% -----------------------------------------------------------
+
+\paragraph{} L'IA des ennemis utilise la \textbf{Distance de Manhattan} pour optimiser les calculs de detection avant de passer à une poursuite vectorielle :
+
+\begin{equation}
+D_{Manhattan} = |x_{heros} - x_{ennemi}| + |y_{heros} - y_{ennemi}|
+\label{eq:manhattan}
+\end{equation}
+
+\paragraph{} L'algorithme \ref{algo:poursuite} detaille le processus de decision de l'\texttt{AIManager} pour la traque du joueur.
+
+\begin{algorithm}
+\caption{Calcul du vecteur de poursuite IA}
+\label{algo:poursuite}
+\begin{algorithmic}
+\REQUIRE Ennemi à la position $\vec{E}$, Heros à la position $\vec{H}$
+\STATE $dist \leftarrow \text{CalculerDistanceEuclidienne}(\vec{E}, \vec{H})$
+\IF{$dist < \text{RayonDetection}$}
+    \STATE $\vec{V}_{direction} \leftarrow \frac{\vec{H} - \vec{E}}{dist}$ \COMMENT{Normalisation du vecteur}
+    \STATE Appliquer Deplacement($\vec{V}_{direction} \times \text{Vitesse}$)
+\ELSE
+    \STATE État $\leftarrow$ PATROUILLE\_ALEATOIRE
+\ENDIF
+\end{algorithmic}
+\end{algorithm}
+
+% -----------------------------------------------------------
+\subsubsection{Persistance des données (Sauvegarde)}
+% -----------------------------------------------------------
+
+\paragraph{} Le jeu propose un mecanisme de sauvegarde permettant de conserver l'etat d'une partie entre deux sessions. Le \texttt{SaveManager} serialise les données critiques (position du heros, statistiques, inventaire, carte active) dans un fichier texte structuré. Le tableau \ref{tab:sauvegarde} recapitule les informations sauvegardé.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Catégorie} & \textbf{Données sauvegardées} & \textbf{Format} \\
+\hline
+Heros & Position $(x, y)$, PV, Mana, XP, Niveau & Entiers \\
+\hline
+Inventaire & Liste des objets et leurs quantités & Chaine de caracteres \\
+\hline
+Carte & Identifiant de la carte active & Entier \\
+\hline
+Ennemis & État des ennemis (vivant/mort) & Booléen par identifiant \\
+\hline
+\end{tabular}
+\caption{Recapitulatif des données persistées lors d'une sauvegarde}
+\label{tab:sauvegarde}
+\end{table}
+
+\paragraph{} Le diagramme de sequence de la figure \ref{fig:sequence_sauvegarde} illustre les interactions entre les composant lors d'une operation de sauvegarde declenché par le joueur.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=16cm,height=14cm,keepaspectratio]{images/sequence_sauvegarde.png}
+    \caption{Diagramme de séquence — Processus de sauvegarde d'une partie}
+    \label{fig:sequence_sauvegarde}
+\end{figure}

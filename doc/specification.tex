@@ -1,0 +1,68 @@
+\newpage
+\section{Spécification du projet}
+\label{sec:specification}
+
+\paragraph{} Nous avons présenté l'objectif du projet dans la section \ref{sec:introduction}. Dans cette section, nous présentons la spécification de notre logiciel realisé. Ceci correspond principalement au document de spécification du projet, à savoir notre cahier des charges.
+
+\subsection{Notions de base et contraintes du projet}
+\label{sec:spec1}
+
+\subsubsection{Fonctionement général du logiciel}
+Le logiciel prend la forme d'une application de bureau autonome executant une boucle de jeu (\textit{Game Loop}). Le joueur contrôle un avatar évoluant dans un monde en deux dimensions, visualisé de haut (\textit{vue top-down}). L'application gère en temps réel les entrées de l'utilisateur, la mise à jour des entité et le rendu graphique à l'écran.
+
+\subsubsection{Notions et terminologies de base}
+Afin de faciliter la lecture de ce rapport, voici quelques termes techniques employés :
+\begin{itemize}
+    \item \textbf{PNJ (Personnage Non-Joueur) :} Entité du jeu controlée par l'ordinateur avec laquelle le joueur peut interagir.
+    \item \textbf{Biome :} Zone géographique du jeu possédant un ecosystème visuel et des ennemis propres (ex: Forêt, Désert).
+    \item \textbf{Transition par tableaux :} Mécanique de changement de zone où la camera est fixe sur une carte. Le passage à la carte suivante charge un nouvel écran complet.
+\end{itemize}
+
+\subsubsection{Contraintes et limitations connues}
+\paragraph{} La principale contrainte imposé par le périmètre technique concerne le rendu de la carte. Contrairement aux jeux utilisant le défilement continu de la camera (\textit{map scrolling}), notre moteur graphique fige la camera sur un tableau.
+
+\paragraph{} Concérnant les outils de développement utilisés :
+\begin{enumerate}
+    \item Langage de programmation : Java (Orienté Objet)
+    \item IDE : Eclipse / IntelliJ IDEA
+    \item Conception des cartes : Tiled (fichiers .tmx)
+    \item Outil de rédaction : LaTeX
+\end{enumerate}
+
+\subsection{Fonctionnalités attendues du projet}
+\label{sec:spec2}
+
+\paragraph{Fonctionnalités du jeu} Notre cahier des charges exige l'implementation des mecaniques suivantes :
+\begin{itemize}
+    \item Deplacement du personnage dans quatre directions (Haut, Bas, Gauche, Droite).
+    \item Possibilité d'ouvrir des coffres et de dialoguer avec les PNJ.
+    \item Affrontement contre des ennemis via des attaques au corp à corp ou des sorts magiques.
+    \item Gestion d'un inventaire pour equiper des armes et armures.
+    \item Achat/vente d'equipements au marchand et restauration des points de vie.
+    \item Sauvegarde de la partie pour reprendre après une defaite.
+\end{itemize}
+
+\paragraph{Commandes utilisateur} Pour assurer ces fonctionnalités, voici les contrôles mis en place :
+
+\begin{table}[h!]
+\centering
+\begin{tabular} {|p{3.5cm}|p{2.5cm}|p{8cm}|}
+\hline
+\textbf{Touche / Action} & \textbf{Type} & \textbf{Fonctionalité dans le jeu} \\
+\hline
+Z, Q, S, D & Clavier & Déplacement du héros (Haut, Gauche, Bas, Droite) \\
+\hline
+Touche E & Clavier & Interagir avec un PNJ, lire une panneau ou ouvrir un coffre \\
+\hline
+Touche I & Clavier & Ouvrir le menu de l'inventaire ou des statistique \\
+\hline
+Touche F & Clavier & Attaquer au corp à corp ou utiliser l'arme équipé \\
+\hline
+R, C, A & Clavier & Lancer les sorts equipé (R: Feu, C: Bouclier, A: Tête) \\
+\hline
+Échap (Escape) & Clavier & Mettre le jeux en pause et ouvrir le menu des options \\
+\hline
+\end{tabular}
+\caption{Tableau récapitulatif des commandes du joueur}
+\label{tab:commandes}
+\end{table}

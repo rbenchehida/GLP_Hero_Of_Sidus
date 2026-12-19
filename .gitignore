@@ -1,29 +1,25 @@
-### IntelliJ IDEA ###
-out/
-!**/src/main/**/out/
-!**/src/test/**/out/
-
-### Eclipse ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
+# Compiled Java & IDE files
+*.class
+*.jar
 bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
+out/
+.classpath
+.project
+.settings/
+.idea/
+*.iml
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
+# LaTeX build artifacts
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
 
-### VS Code ###
-.vscode/
-
-### Mac OS ###
+# OS & Logs
 .DS_Store
+Thumbs.db
+src/log/*.html
+src/log/*.txt
